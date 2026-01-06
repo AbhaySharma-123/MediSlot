@@ -1,0 +1,44 @@
+
+  <%- layout("layouts/boilerplate", {title: 'Create Slot - DocSchedule'}) %>
+    <nav>
+    <!-- <h2> Drschedule </h2> -->
+    <a class="creation" style="margin-top: 20px;" href="/doctor/dashboard">Back to Dashboard</a> 
+</nav>
+<div> 
+<div>
+    <h1 class="slots" style="margin: 30px;"> Create New Appointment Slot</h1>
+    <div style="border: 2px solid #4CAF50; padding: 20px; margin-bottom: 20px; background-color: #f9fff9;">
+    <form action="/doctor/slots" method="POST" class=" col-md-3  ms-3 needs-validation" novalidate >
+     
+       <div class=" d-flex mb-2  ">
+         <label for="hostName" class="form-label me-3 fw-bold "style="width: 200px;">Doctor Name:</label>
+  <input type="text" name="hostName" id="hostName" class="form-control" required>
+  <div class="valid-feedback"> Looks Good !</div>
+</div>
+<div>
+  <div class=" d-flex mb-2">
+   <label for="date" class = "form-label me-3 fw-bold"style="width: 200px;">Date:</label>
+                <!-- min attribute = Past dates select nahi ho sakte -->
+                <input type="date" name="date" id="date" class="form-control" required 
+                       min="<%= new Date().toISOString().split('T')[0] %>">
+                        <div class="invalid-feedback"> Date should be valid !</div>
+            </div>
+            <div>
+              </div>
+          <div class="  d-flex mb-2 ">    
+      <label for="startTime" class="form-label me-3 fw-bold" style="width: 200px;">StartTime:</label>
+
+    <input type="time" name="startTime" id="startTime" class="form-control" required/>
+       <div class="invalid-feedback"> Start Time should be valid !</div>
+    </div>
+    <div> 
+       </div>
+        <div class="d-flex mb-2"> 
+    <label for="endTime" class="form-label me-3 fw-bold"style="width: 200px;">EndTime:</label>
+    <input type="time" name="endTime" id="endTime" class="form-control" required/>
+    <div class="invalid-feedback"> End Time should be valid !</div>
+      </div>
+    <button class="btn btn-primary mt-3" type="submit"> Create Slot</button>
+   </form>
+   </div>
+</div> 

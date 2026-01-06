@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-md navbar-light bg-light border-bottom sticky-top">
+    <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand" href="/"><i class="fa-solid fa-circle-h"></i>MediSlot</a>
+        <!-- Toggler button -->
+        <button 
+            class="navbar-toggler"  type="button"  data-bs-toggle="collapse"  data-bs-target="#mainNavbar" >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="navbar-nav ms-auto">
+                    <%  if(!currUser) { %>
+                    <a class="nav-link " href="/login" style="color:rgba(0, 0, 0, 0.986); margin-top: 10px;"> Log In</a>
+                
+                    <a class="nav-link " href="/signup"><button style="   padding: 6px 6px;
+    border-radius: 6px;
+     border: 2px solid #457b9d;
+     color: white;
+     background-color: #0066ff;
+     margin-bottom: 15px;"> Get started</button> </a>
+                    <% } %>
+                 <% if(currUser) { %>
+    
+                    <a class="nav-link " href="/logout" style="color:rgba(0, 0, 0, 0.986); margin-top: 10px;"> LogOut </a>
+                <% } %>
+            </ul>
+        </div>
+
+    </div>
+</nav>

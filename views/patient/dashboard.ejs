@@ -1,0 +1,57 @@
+
+   <%- layout("layouts/boilerplate", {title: 'Patient Dashboard - MediSlot'}) %>
+
+    <div>
+       <h2 class="slots" style="margin: 30px 30px ;"> Available Appointment Slots</h2>
+       
+       <% if(slots.length === 0) {%>
+    <p>No available slots at the moment.Please check back later.</p>
+<% } else{ %>
+          <% for(let slot of slots){ %>
+        <div style="border: 2px solid #4CAF50; padding: 15px; margin-bottom: 15px; margin-left: 20px; padding-left: 40px;background-color: #f9fff9;">
+            <!-- Doctor info. -->
+                        <h3> Dr.<%= slot.hostName %></h3>
+           <p><strong>📅 Date:</strong> 
+                    <%= new Date(slot.date).toLocaleDateString('en-IN', { 
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                    }) %>
+                </p>
+            <p><strong>Start Time:</strong> <%= slot.startTime %>- <%= slot.endTime %></p>
+        
+        <hr>
+
+        <!-- Booking Form -->
+         <h4>Book This Slot</h4>
+         <form action="/patient/book/<%= slot._id %>" method="POST" class="  col-md-3 ms-3 needs-validation" novalidate>
+                   <div class=" d-flex mb-3  ">
+                            <label for="patientName" class="form-label me-3 fw-bold "style="width: 200px;">Your Name:</label>
+                            <input type="text" name="patientName" class="form-control" required>
+                            <div class="valid-feedback"> Looks Good !</div>
+                        </div>
+                        
+                        <!-- Patient email -->
+                        <div class=" d-flex mb-3 ">
+                            <label for="patientEmail" class="form-label me-3 fw-bold "style="width: 200px;">Your Email:</label>
+                            <input type="email" name="patientEmail" class="form-control" required>
+                          <div class="invalid-feedback">Please enter valid email!</div>
+                        </div>
+                        
+                        <!-- Patient phone - 10 digits validation -->
+                        <div class="d-flex mb-3">
+                            <label for="patientPhone" class="form-label me-3 fw-bold "style="width: 200px;">Your Phone:</label>
+                            <input type="tel" name="patientPhone" required pattern="[0-9]{10}" class = "form-control" required>
+                            <small>10 digit phone number</small>
+                            <div class="invalid-feedback">Please enter valid mobile number !</div>
+                        </div>
+                        
+                        <!-- Confirm button -->
+                        <button class="btn btn-primary mt-3" type="submit">Confirm Booking</button>
+                    </form>
+                </div>
+            <% } %>
+        <% } %>
+    </div>
+   

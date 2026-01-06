@@ -1,0 +1,43 @@
+<%- layout("layouts/boilerplate", {title: 'Booking Confirmed - MediSlot'}) %>
+    <div>
+        <h1 style="color: greenyellow; margin-left: 40px; margin-top: 30px ;"> Booking Confirmed</h1>
+              <!-- Booking details card -->
+        <div style="border: 2px solid green; padding: 30px; margin: 20px auto; max-width: 500px;">
+            <h2 class="slots">Appointment Details</h2>
+            
+            <!-- Doctor name -->
+            <p><strong>Doctor:</strong> Dr. <%= slot.hostName %></p>
+            
+            <!-- Date - formatted -->
+            <p><strong>Date:</strong> 
+                <%= new Date(slot.date).toLocaleDateString('en-IN', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                }) %>
+            </p>
+            
+            <!-- Time -->
+            <p><strong>Time:</strong> <%= slot.startTime %> - <%= slot.endTime %></p>
+            
+            <!-- Patient details -->
+            <p><strong>Patient:</strong> <%= booking.patientName %></p>
+            <p><strong>Email:</strong> <%= booking.patientEmail %></p>
+            <p><strong>Phone:</strong> <%= booking.patientPhone %></p>
+            
+            <hr>
+            
+            <!-- Meeting link section -->
+            <h3>Meeting Link</h3>
+            <p><a href="<%= booking.meetingLink %>" target="_blank" style="font-size: 18px;"><%= slot.meetingLink %></a></p>
+            <p><small>Save this link for your virtual consultation</small></p>
+        </div>
+        
+        <!-- Navigation links -->
+        <div>
+            <a class="creation" href="/patient/dashboard">Book Another Appointment</a> </br>
+            <a class="creation" href="/">Go to Home</a>
+        </div>
+
+    </div>
