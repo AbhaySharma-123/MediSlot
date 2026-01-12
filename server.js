@@ -6,6 +6,7 @@ const express = require("express");
 const app = express();
 const path = require("path");
 const mongoose = require("mongoose");
+const MongoStore = require("connect-mongo");
 const ejsMate = require("ejs-mate");
 const methodoverride = require("method-override");
 const ExpressError = require("./utils/ExpressError.js");
@@ -41,6 +42,21 @@ main().then(()=>{
 async function main(){
     await mongoose.connect(MONGO_URL);
 }
+const dbUrl = process.env.ATLASDB_URL;
+
+// ✅ MongoStore Setup
+const store = MongoStore.create({
+    mongoUrl: dbUrl,
+    crypto: {
+        secret: process.env.SECRET,
+    },
+    touchAfter: 24 * 3600,
+});
+
+store.on("error", (err) => {
+    console.log("ERROR IN MONGO SESSION STORE", err);
+});
+
 // Session setup
 
 const sessionOptions = {
